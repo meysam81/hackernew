@@ -1,310 +1,108 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="HackerNew Logo" width="120" height="120">
+  <img src="assets/logo.svg" alt="" width="120" height="120">
 </p>
 
 <h1 align="center">HackerNew</h1>
 
 <p align="center">
-  <strong>What if HN was built today?</strong>
+  <strong>A clean, keyboard-driven reader for Hacker News: the same stories and comments with dark mode, search and bookmarks.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/meysam81/hackernew/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/meysam81/hackernew/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/meysam81/hackernew?style=flat-square"></a>
+  <a href="https://developer.mend.io/github/meysam81/hackernew"><img alt="Renovate" src="https://img.shields.io/badge/renovate-enabled-1f8b4c?logo=renovatebot&logoColor=white&style=flat-square"></a>
   <br>
-  A modern, open-source reimagining of Hacker News
+  <a href="https://hackernew.dev"><img alt="Live site" src="https://img.shields.io/website?url=https%3A%2F%2Fhackernew.dev&label=hackernew.dev&style=flat-square"></a>
 </p>
 
-<p align="center">
-  <a href="https://hackernew.dev">Live Demo</a> &bull;
-  <a href="#quick-start">Quick Start</a> &bull;
-  <a href="#features">Features</a> &bull;
-  <a href="#contributing">Contributing</a>
-</p>
+Hacker News is a good place to read, but its page is plain and has no way to save a
+story across devices. HackerNew is a client for the same content: it reads the public
+[Hacker News API](https://github.com/HackerNews/API) in your browser and shows the top, new, ask,
+show and job feeds with threaded comments. It is an independent project, not affiliated with
+Hacker News or Y Combinator.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License">
-  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome">
-  <img src="https://img.shields.io/badge/Astro-4.16-BC52EE.svg" alt="Astro">
-  <img src="https://img.shields.io/badge/Vue-3.5-4FC08D.svg" alt="Vue">
-  <img src="https://img.shields.io/badge/Tailwind-4.0-06B6D4.svg" alt="Tailwind">
-</p>
+![The HackerNew front page in light mode, listing top stories with points, author, age and comment count](assets/screenshots/home.png)
 
----
+It reads only: you cannot post, vote or comment here. Bookmarks and reading history live in your
+browser, and sync to your account if you sign in.
 
-We use Hacker News every single day. It's one of the best communities on the internet.
+## Try it
 
-This project is a **love letter** to that community — a "what if" exploration of what HN might feel like if it were built with a modern 2025 stack. We're not here to replace it or critique it. Just to imagine, learn, and share.
+Open [hackernew.dev](https://hackernew.dev). Press `?` for the keyboard shortcuts and `Ctrl+K`
+(`Cmd+K` on macOS) to search.
 
-<p align="center">
-  <img src="assets/screenshots/hero-dark.png" alt="HackerNew Screenshot" width="800">
-</p>
+| Key         | Action              |
+| ----------- | ------------------- |
+| `j` / `k`   | Next / previous     |
+| `o`/`Enter` | Open the story link |
+| `c`         | Open the comments   |
+| `b`         | Toggle the bookmark |
+| `Esc`       | Go back             |
 
-## Why?
+## What you get
 
-- **To learn** — Building real projects is the best way to learn modern web development
-- **To explore** — What does "modern" actually mean for a content-focused site?
-- **To share** — Maybe some ideas here spark inspiration for others
+- Top, new, ask, show and jobs feeds, story pages with threaded comments, and user profiles.
+- Light, dark or system theme, and a comfortable or compact density.
+- Search over stories and comments through [HN Search](https://hn.algolia.com/api) (Algolia).
+- Bookmarks and read history, kept in the browser. Sign in with GitHub or Google to keep them
+  in your own Supabase project and share them across devices.
+- A banner when new stories have arrived since the page loaded.
+- An RSS feed of the top 30 stories at `/rss.xml`, and an installable offline-capable web app.
 
-HackerNew is intentionally minimal. No algorithmic feeds. No engagement hacking. Just content, presented cleanly.
+## Run your own
 
----
+You need [bun](https://bun.sh) (`.bun-version` pins the version CI uses).
 
-## Quick Start
-
-Three commands. That's it.
-
-```bash
-# 1. Clone
-git clone https://github.com/meysam81/hackernew.git && cd hackernew
-
-# 2. Install (requires Bun - see below if needed)
+```sh
+git clone https://github.com/meysam81/hackernew.git
+cd hackernew
 bun install
-
-# 3. Run
-bun dev
+bun run start
 ```
 
-Open [localhost:4321/hackernew](http://localhost:4321/hackernew/) and you're in.
+Open <http://localhost:3000>. Without any configuration the feeds, comments, search and local
+bookmarks all work. Sign-in does not, because it needs a Supabase project.
 
-<details>
-<summary><strong>Don't have Bun?</strong></summary>
+To build static files for any web host, run `bun run build` and upload `dist/`. The build type-checks
+first, so it fails on type errors.
 
-```bash
-# macOS / Linux
-curl -fsSL https://bun.sh/install | bash
+### Turn on sign-in
 
-# Windows
-powershell -c "irm bun.sh/install.ps1 | iex"
+1. Create a [Supabase](https://supabase.com) project and run `supabase/schema.sql` in its SQL
+   editor. It creates the `profiles`, `bookmarks` and `read_stories` tables with row-level
+   security, and a trigger that creates a profile on signup.
+2. Under Authentication, Providers, enable GitHub and/or Google.
+3. Under Authentication, URL Configuration, add your site's `/auth/callback` as a redirect URL, for
+   example `http://localhost:3000/auth/callback`.
+4. Copy `.env.example` to `.env` and fill in the two values. Both are public: the anon key is meant
+   to be shipped to the browser, and row-level security is what protects the data.
 
-# Or via npm
-npm install -g bun
-```
+| Variable                   | What it is                                    |
+| -------------------------- | --------------------------------------------- |
+| `PUBLIC_SUPABASE_URL`      | Your project URL, `https://<ref>.supabase.co` |
+| `PUBLIC_SUPABASE_ANON_KEY` | Your project's anon (publishable) key         |
 
-</details>
+The values are read at build time, so rebuild after changing them. The repository's GitHub Actions
+workflow reads the same two names from repository secrets when it deploys to GitHub Pages.
 
----
+## Limits
 
-## Features
-
-### For Readers
-
-| Feature                 | Description                                    |
-| ----------------------- | ---------------------------------------------- |
-| **Dark/Light Mode**     | Respects system preference, toggle anytime     |
-| **Keyboard Navigation** | `j`/`k` to move, `o` to open, `c` for comments |
-| **Bookmarks**           | Save stories for later (syncs with account)    |
-| **Reading History**     | Keep track of what you've read                 |
-| **Density Toggle**      | Comfortable or compact view                    |
-
-### For Developers
-
-| Feature                 | Description                       |
-| ----------------------- | --------------------------------- |
-| **Island Architecture** | Static pages, hydrated components |
-| **Type-Safe**           | Full TypeScript throughout        |
-| **Modern CSS**          | Tailwind v4 with design tokens    |
-| **Auth Ready**          | Supabase OAuth (GitHub/Google)    |
-| **Zero Config Deploy**  | Works on any static host          |
-
-### Keyboard Shortcuts
-
-```
-j / k       Navigate stories
-o           Open story link
-c           Open comments
-b           Toggle bookmark
-Esc         Go back
-```
-
----
-
-## Tech Stack
-
-We picked tools we enjoy using:
-
-- **[Astro](https://astro.build)** — Fast by default, islands architecture
-- **[Vue 3](https://vuejs.org)** — Reactive components with Composition API
-- **[Tailwind CSS v4](https://tailwindcss.com)** — Utility-first styling
-- **[Supabase](https://supabase.com)** — Auth + Postgres (optional)
-- **[Bun](https://bun.sh)** — Fast runtime and package manager
-
-The official [Hacker News API](https://github.com/HackerNews/API) powers all the content.
-
----
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── auth/           # Login, user menu
-│   ├── story/          # Feed, items, details
-│   ├── comment/        # Threaded comments
-│   └── ui/             # Buttons, skeletons
-├── composables/        # Shared Vue logic
-│   ├── useAuth.ts
-│   ├── useTheme.ts
-│   ├── useBookmarks.ts
-│   └── useKeyboard.ts
-├── lib/
-│   ├── hn-client.ts    # HN API with caching
-│   └── supabase.ts     # Auth client
-├── pages/              # File-based routes
-│   ├── index.astro     # Top stories
-│   ├── new.astro       # New stories
-│   ├── ask.astro       # Ask HN
-│   ├── show.astro      # Show HN
-│   └── item/[id].astro # Story details
-└── styles/
-    └── global.css      # Design tokens
-```
-
----
-
-## Configuration
-
-### Basic Setup (No Auth)
-
-Works out of the box! Just `bun dev` and go.
-
-### With Authentication
-
-Want bookmarks that sync across devices? Set up Supabase:
-
-1. **Create a project** at [supabase.com](https://supabase.com)
-
-2. **Run the schema** — Copy `supabase/schema.sql` into the SQL Editor
-
-3. **Enable OAuth** — In Authentication → Providers, enable GitHub and/or Google
-
-4. **Add your credentials**:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   ```env
-   PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
-
-5. **Configure URLs** — In Authentication → URL Configuration:
-   - Site URL: `http://localhost:4321/hackernew`
-   - Redirect URLs: `http://localhost:4321/hackernew/auth/callback`
-
----
-
-## Deployment
-
-### GitHub Pages (Automatic)
-
-Push to `main` and the included GitHub Action handles it:
-
-1. Go to Settings → Pages
-2. Set Source to "GitHub Actions"
-3. (Optional) Add secrets for auth: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`
-
-### Any Static Host
-
-```bash
-bun run build
-# Upload dist/ to Vercel, Netlify, Cloudflare Pages, anywhere
-```
-
-### Custom Domain
-
-Update `astro.config.mjs`:
-
-```js
-export default defineConfig({
-  site: "https://your-domain.com",
-  base: "/", // Remove /hackernew if using root domain
-  // ...
-});
-```
-
----
+- The site is static and fetches everything in the browser, so it shows nothing with JavaScript
+  turned off.
+- `supabase/functions/` holds two edge functions (welcome email and weekly digest). Nothing in the
+  app calls them, and they need a `SENDER_API_KEY`: they are not part of the setup above.
 
 ## Contributing
 
-We'd love your help! Here's how to get started:
-
-1. **Fork** the repo
-2. **Create** a branch: `git checkout -b my-feature`
-3. **Make** your changes
-4. **Test** locally with `bun dev`
-5. **Push** and open a PR
-
-### Ideas for Contributions
-
-- [ ] RSS feed generation
-- [ ] Offline support (PWA)
-- [ ] Story sharing cards
-- [ ] Comment collapse persistence
-- [ ] Search functionality
-- [ ] i18n support
-
-Not sure where to start? Look for issues labeled `good first issue`.
-
----
-
-## Design Philosophy
-
-HackerNew follows a few principles:
-
-1. **Content first** — UI should enhance reading, not distract
-2. **Speed matters** — Static generation + minimal JS = fast loads
-3. **Respect preferences** — Dark mode, density, keyboard users
-4. **Progressive enhancement** — Works without JS, better with it
-
-The design takes cues from tools we admire: Linear's clarity, Vercel's simplicity, Raycast's keyboard-first approach.
-
----
-
-## FAQ
-
-<details>
-<summary><strong>Why not just use the official HN site?</strong></summary>
-
-You should! The official site is great and we use it daily. This is just a learning project and design exploration.
-
-</details>
-
-<details>
-<summary><strong>Will this replace my HN workflow?</strong></summary>
-
-Probably not, and that's okay. It's meant for exploring what's possible, not replacing what works.
-
-</details>
-
-<details>
-<summary><strong>Can I deploy my own instance?</strong></summary>
-
-Absolutely! That's the whole point. Fork it, customize it, make it yours.
-
-</details>
-
-<details>
-<summary><strong>Why Bun instead of npm/yarn/pnpm?</strong></summary>
-
-Speed, mostly. But the project works with any package manager — just replace `bun` with your preferred tool.
-
-</details>
-
----
-
-## Acknowledgments
-
-- **[Hacker News](https://news.ycombinator.com)** — For 18+ years of thoughtful discussion
-- **[HN API](https://github.com/HackerNews/API)** — For making this possible
-- **Everyone who reads HN** — You're what makes the community great
-
----
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code
+layout and the checks.
 
 ## License
 
-[Apache 2.0](LICENSE) — Use it, learn from it, build on it.
+[Apache 2.0](LICENSE).
 
 ---
 
-<p align="center">
-  <sub>Built with care for the HN community</sub>
-  <br>
-  <a href="https://hackernew.dev">hackernew.dev</a>
-</p>
+If HackerNew makes your Hacker News reading nicer, a [star](https://github.com/meysam81/hackernew)
+helps other people find it.
