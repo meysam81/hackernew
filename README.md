@@ -93,10 +93,11 @@ workflow reads the same two names from repository secrets when it deploys to Git
 - `supabase/functions/` holds two edge functions (welcome email and weekly digest). Nothing in the
   app calls them, and they need a `SENDER_API_KEY`: they are not part of the setup above.
 
-## Contributing
+## Contributing and security
 
 Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the code
-layout and the checks.
+layout and the checks. Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md)
+describes.
 
 ## License
 
