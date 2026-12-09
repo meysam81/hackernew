@@ -5,7 +5,7 @@
 <h1 align="center">HackerNew</h1>
 
 <p align="center">
-  <strong>A clean, keyboard-driven reader for Hacker News: the same stories and comments in a clean interface with dark mode, search and bookmarks.</strong>
+  <strong>A clean, keyboard-driven reader for Hacker News: the same stories and comments with dark mode, search and bookmarks.</strong>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
   <a href="https://hackernew.dev"><img alt="Live site" src="https://img.shields.io/website?url=https%3A%2F%2Fhackernew.dev&label=hackernew.dev&style=flat-square"></a>
 </p>
 
-Hacker News is a good place to read, but its page is bare, has no dark mode and no way to save a
+Hacker News is a good place to read, but its page is plain and has no way to save a
 story across devices. HackerNew is a client for the same content: it reads the public
 [Hacker News API](https://github.com/HackerNews/API) in your browser and shows the top, new, ask,
 show and job feeds with threaded comments. It is an independent project, not affiliated with
