@@ -78,9 +78,6 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,6 +106,20 @@ jobs:
           name: github-actions-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist
           include-hidden-files: true
+
+  # Deploys from its own job: in the job that uploads the artifact,
+  # deploy-pages can list the run's artifacts before the fresh upload is
+  # visible and fail with "No artifacts named ... were found".
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         name: Deploy to GitHub Pages
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
