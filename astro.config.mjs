@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import vue from "@astrojs/vue";
 import sitemap from "@astrojs/sitemap";
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration as AstroPWA } from "@vite-pwa/astro";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "url";
 import path from "path";
@@ -21,7 +21,9 @@ export default defineConfig({
     AstroPWA({
       registerType: "autoUpdate",
       manifest: false, // Using public/manifest.json
-      workbox: {
+      generateSW: {
+        // v1 removed caches of older precache formats by default; v2 does not.
+        cleanupOutdatedCaches: true,
         navigateFallback: "/offline",
         navigateFallbackDenylist: [
           /^\/rss\.xml$/,
