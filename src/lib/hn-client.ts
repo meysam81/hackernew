@@ -43,7 +43,7 @@ export type FeedType = "top" | "new" | "best" | "ask" | "show" | "job";
 
 // Configure Ky instance for HN API
 export const hnApi = ky.create({
-  prefixUrl: "https://hacker-news.firebaseio.com/v0",
+  prefix: "https://hacker-news.firebaseio.com/v0",
   timeout: 15000,
   retry: {
     limit: 2,

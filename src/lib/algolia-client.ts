@@ -1,7 +1,7 @@
 import ky from "ky";
 
 const algoliaApi = ky.create({
-  prefixUrl: "https://hn.algolia.com/api/v1",
+  prefix: "https://hn.algolia.com/api/v1",
   timeout: 10000,
 });
 
