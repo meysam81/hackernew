@@ -11,6 +11,9 @@ var __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   output: "static",
   site: "https://hackernew.dev",
+  // Astro 7 defaults to JSX whitespace rules, which drop a line break between
+  // two elements ("Top New Ask" became "TopNewAsk" in the page text).
+  compressHTML: true,
   server: {
     port: 3000,
     host: true,
@@ -85,6 +88,20 @@ export default defineConfig({
     },
     server: {
       allowedHosts: ["nixos", "localhost"],
+    },
+    // Astro 7 minifies CSS with Lightning CSS for the newest browsers only:
+    // it writes media queries as (width>=640px), which Safari before 16.4
+    // ignores, and drops -webkit-backdrop-filter, which Safari before 18
+    // needs. These are Vite's default targets with Safari held at 16.2, the
+    // newest release without the range syntax.
+    build: {
+      cssTarget: [
+        "chrome111",
+        "edge111",
+        "firefox114",
+        "safari16.2",
+        "ios16.2",
+      ],
     },
   },
 });
